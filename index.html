@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Aishatuu 🎉</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at top, #ffb6c1, #ff69b4, #c71585);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.8em;
+      text-shadow: 0 0 20px #fff, 0 0 30px #ff00de;
+      animation: glow 3s ease-in-out infinite alternate;
+      padding: 0 10px;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #ff00de; }
+      to { text-shadow: 0 0 30px #fff, 0 0 60px #ff00de; }
+    }
+
+    .message {
+      font-size: 1.1em;
+      margin-top: 15px;
+      width: 85%;
+      line-height: 1.7;
+      color: #fffafc;
+      animation: fadeIn 2s ease-in forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.7);
+      object-fit: cover;
+      margin-bottom: 20px;
+      transform: scale(1);
+      animation: float 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-15px); }
+    }
+
+    .hidden-message {
+      display: none;
+      margin-top: 25px;
+      font-size: 1.1em;
+      color: #fff;
+      background: rgba(255, 192, 203, 0.2);
+      border: 2px solid rgba(255,255,255,0.3);
+      padding: 20px;
+      border-radius: 20px;
+      width: 80%;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+      opacity: 0;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -100px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      animation: rise 10s infinite ease-in;
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.3);
+        opacity: 0;
+      }
+    }
+
+    button {
+      margin-top: 25px;
+      background: linear-gradient(45deg, #ff1493, #ff69b4);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1em;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.9);
+    }
+
+    .media-container {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2em; }
+      .photo { width: 140px; height: 140px; }
+      .message { font-size: 1em; width: 90%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Replace these media files with your local ones -->
+  <div class="media-container">
+    <img src="img.jpg" alt="Aishatuu Photo" class="photo"> 
+    <video src="video.mp4" class="photo" autoplay loop muted playsinline></video>
+    <img src="img-2.jpg" alt="Aishatuu Photo" class="photo">
+  </div>
+
+  <h1>🎂 Happy Birthday, Aishatuu 🎉</h1>
+
+  <p class="message">
+    Wishing you a day as bright, warm, and special as your heart.  
+    You’re amazing — may your year be filled with laughter, <br> love, and endless blessings. 💖✨
+  </p>
+
+  <button onclick="showLoveMessage()">Click Me 💌</button>
+
+  <div id="love-message" class="hidden-message">
+    💖 Dearest Aishatuu 💖<br><br>
+    On this special day, I just want you to know how truly amazing you are.<br>
+    Your kindness, smile, and heart light up every moment around you.<br><br>
+    May your path be filled with joy, your dreams bloom beautifully, 
+    and your heart never lack reasons to smile.<br><br>
+    🎂 Happy Birthday once again 🌸✨<br><br>
+    <div style="text-align-last: end;"><h6>Suraj</h6></div>
+  </div>
+
+  <!-- Background music (local file) -->
+  <audio id="bg-music" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    // Create floating bubbles
+    for (let i = 0; i < 25; i++) {
+      const bubble = document.createElement('div');
+      bubble.classList.add('bubble');
+      document.body.appendChild(bubble);
+      const size = Math.random() * 60 + 20;
+      bubble.style.width = `${size}px`;
+      bubble.style.height = `${size}px`;
+      bubble.style.left = `${Math.random() * 100}%`;
+      bubble.style.animationDuration = `${Math.random() * 5 + 5}s`;
+      bubble.style.animationDelay = `${Math.random() * 5}s`;
+    }
+
+    // Handle autoplay permission (some browsers require interaction)
+    const music = document.getElementById('bg-music');
+    document.body.addEventListener('click', () => music.play());
+
+    // Soft fade-in effect for background music
+    const audio = document.getElementById("bg-music");
+    audio.volume = 0;
+    let fadeIn = setInterval(() => {
+      if (audio.volume < 0.3) {
+        audio.volume += 0.01;
+      } else {
+        clearInterval(fadeIn);
+      }
+    }, 200);
+
+    // Function to show love message smoothly
+    function showLoveMessage() {
+      const msgBox = document.getElementById('love-message');
+      msgBox.style.display = 'block';
+      setTimeout(() => {
+        msgBox.style.transition = 'opacity 2s ease';
+        msgBox.style.opacity = 1;
+      }, 100);
+    }
+  </script>
+</body>
+</html>
