@@ -3,206 +3,764 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday Aishatuu 🎉</title>
+  <meta name="theme-color" content="#111827">
+  <link rel="icon" href="images/logo.jpg">
+  <title>Happy Birthday, Habeebatullah</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap');
+
+    :root {
+      --ink: #19202b;
+      --muted: #687181;
+      --cream: #f8f5ef;
+      --white: #ffffff;
+      --pink: #df9b9d;
+      --rose: #a85d68;
+      --line: rgba(25, 32, 43, 0.1);
+    }
+
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      height: 100vh;
-      background: radial-gradient(circle at top, #ffb6c1, #ff69b4, #c71585);
-      overflow: hidden;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    .topbar {
+      position: fixed;
+      z-index: 20;
+      top: 18px;
+      left: 50%;
+      width: min(1120px, calc(100% - 36px));
+      height: 58px;
+      transform: translateX(-50%);
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px 8px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 999px;
+      background: rgba(248, 245, 239, 0.82);
+      box-shadow: 0 10px 35px rgba(35, 32, 26, 0.08);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .music-button {
+      height: 40px;
+      min-width: 40px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      flex-direction: column;
-      font-family: 'Poppins', sans-serif;
-      color: white;
-      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      font: 600 12px "DM Sans", sans-serif;
+      letter-spacing: 0.04em;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .music-button:hover {
+      transform: translateY(-2px);
+      background: var(--rose);
+    }
+
+    .music-button span {
+      max-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: max-width 250ms ease, margin 250ms ease;
+    }
+
+    .music-button:hover span {
+      max-width: 80px;
+      margin-right: 8px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      align-items: center;
+      gap: clamp(30px, 5vw, 76px);
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 110px 0 56px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: currentColor;
     }
 
     h1 {
-      font-size: 2.8em;
-      text-shadow: 0 0 20px #fff, 0 0 30px #ff00de;
-      animation: glow 3s ease-in-out infinite alternate;
-      padding: 0 10px;
+      max-width: 650px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(58px, 7vw, 98px);
+      line-height: 0.92;
+      letter-spacing: -0.055em;
     }
 
-    @keyframes glow {
-      from { text-shadow: 0 0 10px #fff, 0 0 20px #ff00de; }
-      to { text-shadow: 0 0 30px #fff, 0 0 60px #ff00de; }
+    h1 em {
+      display: block;
+      color: var(--rose);
+      font-weight: 600;
     }
 
-    .message {
-      font-size: 1.1em;
-      margin-top: 15px;
-      width: 85%;
-      line-height: 1.7;
-      color: #fffafc;
-      animation: fadeIn 2s ease-in forwards;
+    .intro {
+      max-width: 560px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.35vw, 19px);
+      line-height: 1.75;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .primary-button {
+      height: 52px;
+      border: 0;
+      border-radius: 999px;
+      padding: 0 24px;
+      background: var(--ink);
+      color: var(--white);
+      cursor: pointer;
+      font: 600 14px "DM Sans", sans-serif;
+      box-shadow: 0 14px 28px rgba(25, 32, 43, 0.15);
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .primary-button:hover {
+      transform: translateY(-3px);
+      background: var(--rose);
+    }
+
+    .date-label {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .collage {
+      position: relative;
+      height: min(660px, 72vh);
+      min-height: 520px;
     }
 
     .photo {
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      border: 4px solid #fff;
-      box-shadow: 0 0 25px rgba(255, 255, 255, 0.7);
-      object-fit: cover;
-      margin-bottom: 20px;
-      transform: scale(1);
-      animation: float 3s ease-in-out infinite alternate;
-    }
-
-    @keyframes float {
-      from { transform: translateY(0px); }
-      to { transform: translateY(-15px); }
-    }
-
-    .hidden-message {
-      display: none;
-      margin-top: 25px;
-      font-size: 1.1em;
-      color: #fff;
-      background: rgba(255, 192, 203, 0.2);
-      border: 2px solid rgba(255,255,255,0.3);
-      padding: 20px;
-      border-radius: 20px;
-      width: 80%;
-      box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
-      opacity: 0;
-    }
-
-    .bubble {
       position: absolute;
-      bottom: -100px;
-      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      border-radius: 160px;
+      background: #ddd;
+      box-shadow: 0 22px 55px rgba(42, 34, 30, 0.16);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .photo-main {
+      top: 0;
+      right: 5%;
+      width: 66%;
+      height: 82%;
+    }
+
+    .photo-main img {
+      object-position: center 25%;
+    }
+
+    .photo-small-one {
+      bottom: 0;
+      left: 0;
+      width: 34%;
+      height: 42%;
+      border: 8px solid var(--cream);
+      border-radius: 100px;
+    }
+
+    .photo-small-two {
+      right: 0;
+      bottom: 3%;
+      width: 27%;
+      height: 33%;
+      border: 7px solid var(--cream);
+      border-radius: 90px;
+    }
+
+    .seal {
+      position: absolute;
+      z-index: 3;
+      bottom: 21%;
+      right: 18%;
+      width: 92px;
+      height: 92px;
+      display: grid;
+      place-items: center;
       border-radius: 50%;
-      animation: rise 10s infinite ease-in;
+      background: var(--rose);
+      color: var(--white);
+      font-family: "Playfair Display", serif;
+      font-size: 30px;
+      box-shadow: 0 12px 30px rgba(168, 93, 104, 0.28);
     }
 
-    @keyframes rise {
-      0% {
-        transform: translateY(0) scale(1);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(-110vh) scale(1.3);
-        opacity: 0;
-      }
+    .note-section {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 100px 24px;
+      background: var(--ink);
+      color: var(--white);
     }
 
-    button {
-      margin-top: 25px;
-      background: linear-gradient(45deg, #ff1493, #ff69b4);
-      color: white;
-      border: none;
-      padding: 12px 25px;
-      font-size: 1em;
-      border-radius: 25px;
-      cursor: pointer;
-      transition: 0.3s;
-      box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+    .note-card {
+      width: min(820px, 100%);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 700ms ease, transform 700ms ease;
     }
 
-    button:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 30px rgba(255, 105, 180, 0.9);
+    .note-card.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .media-container {
+    .note-label {
+      margin-bottom: 28px;
+      color: #dca0a5;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .note-card blockquote {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(34px, 5.2vw, 68px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    .signature {
+      margin-top: 38px;
+      color: #bdc2c9;
+      font-size: 14px;
+      text-align: right;
+    }
+
+    .signature strong {
+      color: var(--white);
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .memories-section {
+      padding: 110px 24px;
+      background: #fffdf9;
+    }
+
+    .memories-inner {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-heading {
       display: flex;
-      gap: 15px;
-      flex-wrap: wrap;
-      justify-content: center;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px;
     }
 
-    @media (max-width: 600px) {
-      h1 { font-size: 2em; }
-      .photo { width: 140px; height: 140px; }
-      .message { font-size: 1em; width: 90%; }
+    .section-heading h2 {
+      max-width: 620px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1;
+      letter-spacing: -0.045em;
+    }
+
+    .section-heading h2 em {
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    .section-count {
+      padding-bottom: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 520px;
+      gap: 18px;
+    }
+
+    .memory-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      background: #e9e4dc;
+    }
+
+    .memory-card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 700ms cubic-bezier(.2,.7,.2,1);
+    }
+
+    .memory-card:hover img {
+      transform: scale(1.035);
+    }
+
+    .memory-card:nth-child(2) {
+      margin-top: 58px;
+      margin-bottom: -58px;
+    }
+
+    .memory-card:nth-child(3) {
+      margin-top: 18px;
+    }
+
+    .memory-card:nth-child(4) {
+      margin-top: 78px;
+      margin-bottom: -78px;
+    }
+
+    .memory-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    .video-section {
+      padding: 110px 24px 120px;
+      background: #eadede;
+    }
+
+    .video-inner {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .video-frame {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 10px solid rgba(255, 255, 255, 0.78);
+      border-radius: 34px;
+      background: var(--ink);
+      box-shadow: 0 30px 70px rgba(84, 58, 62, 0.18);
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #17191d;
+    }
+
+    .video-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .video-caption strong {
+      color: var(--ink);
+      font-family: "Playfair Display", serif;
+      font-size: 22px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: reveal 800ms ease forwards;
+    }
+
+    .reveal:nth-child(2) { animation-delay: 120ms; }
+    .reveal:nth-child(3) { animation-delay: 220ms; }
+    .reveal:nth-child(4) { animation-delay: 320ms; }
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        width: min(680px, calc(100% - 36px));
+        padding-top: 120px;
+      }
+
+      .hero-copy {
+        text-align: center;
+      }
+
+      .eyebrow {
+        justify-content: center;
+      }
+
+      .intro {
+        margin-inline: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .collage {
+        height: 620px;
+        max-width: 520px;
+        width: 100%;
+        margin: 10px auto 0;
+      }
+
+      .photo-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 420px 420px;
+      }
+
+      .memory-card:nth-child(2),
+      .memory-card:nth-child(3),
+      .memory-card:nth-child(4) {
+        margin: 0;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar {
+        top: 10px;
+        width: calc(100% - 20px);
+      }
+
+      .brand {
+        font-size: 11px;
+      }
+
+      .music-button:hover span {
+        max-width: 0;
+        margin: 0;
+      }
+
+      .hero {
+        width: calc(100% - 32px);
+        padding: 112px 0 24px;
+      }
+
+      h1 {
+        font-size: clamp(52px, 16vw, 68px);
+      }
+
+      .intro {
+        font-size: 15px;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .primary-button {
+        width: 100%;
+      }
+
+      .collage {
+        height: 470px;
+        min-height: 470px;
+      }
+
+      .photo-main {
+        right: 3%;
+        width: 72%;
+      }
+
+      .photo-small-one {
+        width: 38%;
+        height: 38%;
+      }
+
+      .photo-small-two {
+        width: 31%;
+      }
+
+      .seal {
+        width: 72px;
+        height: 72px;
+        right: 13%;
+        font-size: 24px;
+      }
+
+      .note-section {
+        min-height: 82vh;
+      }
+
+      .note-card blockquote {
+        font-size: 36px;
+      }
+
+      .memories-section,
+      .video-section {
+        padding: 72px 16px;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+        margin-bottom: 24px;
+      }
+
+      .section-heading h2 {
+        font-size: 42px;
+      }
+
+      .photo-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, 420px);
+        gap: 12px;
+      }
+
+      .video-frame {
+        border-width: 5px;
+        border-radius: 20px;
+        aspect-ratio: 9 / 16;
+      }
+
+      .video-caption {
+        align-items: start;
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Replace these media files with your local ones -->
-  <div class="media-container">
-    <img src="img.jpg" alt="Aishatuu Photo" class="photo"> 
-    <video src="video.mp4" class="photo" autoplay loop muted playsinline></video>
-    <img src="img-2.jpg" alt="Aishatuu Photo" class="photo">
-  </div>
+  <header class="topbar">
+    <div class="brand">
+      <img src="images/logo.jpg" alt="" class="brand-mark">
+      <span>For Habebah</span>
+    </div>
+    <button class="music-button" id="music-button" type="button" aria-label="Play background music">
+      <span id="music-label">Play music</span>
+      <svg id="music-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M9 18V5l10-2v13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="16" cy="16" r="3" stroke="currentColor" stroke-width="1.8"/>
+      </svg>
+    </button>
+  </header>
 
-  <h1>🎂 Happy Birthday, Aishatuu 🎉</h1>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow reveal">A special celebration</div>
+        <h1 class="reveal">Happy <em>Birthday</em></h1>
+        <p class="intro reveal">
+          Habeebatullah, may this new chapter bring you peace, beautiful growth,
+          genuine laughter, and every good thing your kind heart deserves.
+        </p>
+        <div class="hero-actions reveal">
+          <button class="primary-button" id="open-note" type="button">Read your birthday note</button>
+          <span class="date-label">Today is yours</span>
+        </div>
+      </div>
 
-  <p class="message">
-    Wishing you a day as bright, warm, and special as your heart.  
-    You’re amazing — may your year be filled with laughter, <br> love, and endless blessings. 💖✨
-  </p>
+      <div class="collage" aria-label="Birthday photographs">
+        <figure class="photo photo-main">
+          <img src="images/img1.jpg" alt="Habeebatullah smiling">
+        </figure>
+        <figure class="photo photo-small-one">
+          <img src="images/img2.jpg" alt="A happy memory">
+        </figure>
+        <figure class="photo photo-small-two">
+          <img src="images/img3.jpg" alt="Another happy moment">
+        </figure>
+        <div class="seal" aria-hidden="true">♥</div>
+      </div>
+    </section>
 
-  <button onclick="showLoveMessage()">Click Me 💌</button>
+    <section class="memories-section" aria-labelledby="memories-title">
+      <div class="memories-inner">
+        <div class="section-heading">
+          <h2 id="memories-title">Little moments, <em>beautiful you</em></h2>
+          <p class="section-count">Four favourite moments</p>
+        </div>
+        <div class="photo-grid">
+          <figure class="memory-card">
+            <img src="images/img1.jpg" alt="Habeebatullah's first birthday moment">
+          </figure>
+          <figure class="memory-card">
+            <img src="images/img-1.jpg" alt="A lovely portrait of Habeebatullah">
+          </figure>
+          <figure class="memory-card">
+            <img src="images/img2.jpg" alt="Habeebatullah's second birthday moment">
+          </figure>
+          <figure class="memory-card">
+            <img src="images/img3.jpg" alt="Habeebatullah's third birthday moment">
+          </figure>
+          
+        </div>
+      </div>
+    </section>
 
-  <div id="love-message" class="hidden-message">
-    💖 Dearest Aishatuu 💖<br><br>
-    On this special day, I just want you to know how truly amazing you are.<br>
-    Your kindness, smile, and heart light up every moment around you.<br><br>
-    May your path be filled with joy, your dreams bloom beautifully, 
-    and your heart never lack reasons to smile.<br><br>
-    🎂 Happy Birthday once again 🌸✨<br><br>
-    <div style="text-align-last: end;"><h6>Suraj</h6></div>
-  </div>
+    <section class="video-section" aria-labelledby="video-title">
+      <div class="video-inner">
+        <div class="section-heading">
+          <h2 id="video-title">A moment <em>worth keeping</em></h2>
+          <p class="section-count">Play this little memory</p>
+        </div>
+        <div class="video-frame">
+          <video controls preload="metadata" poster="images/img1.jpg">
+            <source src="images/video.mp4" type="video/mp4">
+            Your browser does not support the video element.
+          </video>
+        </div>
+        <div class="video-caption">
+          <strong>For you, Habebah</strong>
+          <span>One lovely moment on repeat</span>
+        </div>
+      </div>
+    </section>
 
-  <!-- Background music (local file) -->
-  <audio id="bg-music" autoplay loop>
+    <section class="note-section" id="birthday-note">
+      <article class="note-card" id="note-card">
+        <p class="note-label">A note for you</p>
+        <blockquote>
+          “There’s something about you that makes moments feel softer and more meaningful.
+          Your presence brings calm, your smile brings warmth, and your heart shows so much kindness.”
+        </blockquote>
+        <p class="signature">With warmth, <strong>Suraj</strong></p>
+      </article>
+    </section>
+  </main>
+
+  <audio id="bg-music" loop preload="metadata">
     <source src="music.mp3" type="audio/mpeg">
-    Your browser does not support the audio element.
   </audio>
 
   <script>
-    // Create floating bubbles
-    for (let i = 0; i < 25; i++) {
-      const bubble = document.createElement('div');
-      bubble.classList.add('bubble');
-      document.body.appendChild(bubble);
-      const size = Math.random() * 60 + 20;
-      bubble.style.width = `${size}px`;
-      bubble.style.height = `${size}px`;
-      bubble.style.left = `${Math.random() * 100}%`;
-      bubble.style.animationDuration = `${Math.random() * 5 + 5}s`;
-      bubble.style.animationDelay = `${Math.random() * 5}s`;
-    }
+    const music = document.getElementById("bg-music");
+    const musicButton = document.getElementById("music-button");
+    const musicLabel = document.getElementById("music-label");
+    let isPlaying = false;
 
-    // Handle autoplay permission (some browsers require interaction)
-    const music = document.getElementById('bg-music');
-    document.body.addEventListener('click', () => music.play());
+    music.volume = 0.35;
 
-    // Soft fade-in effect for background music
-    const audio = document.getElementById("bg-music");
-    audio.volume = 0;
-    let fadeIn = setInterval(() => {
-      if (audio.volume < 0.3) {
-        audio.volume += 0.01;
-      } else {
-        clearInterval(fadeIn);
+    async function toggleMusic() {
+      try {
+        if (isPlaying) {
+          music.pause();
+          isPlaying = false;
+          musicLabel.textContent = "Play music";
+          musicButton.setAttribute("aria-label", "Play background music");
+        } else {
+          await music.play();
+          isPlaying = true;
+          musicLabel.textContent = "Pause music";
+          musicButton.setAttribute("aria-label", "Pause background music");
+        }
+      } catch (error) {
+        musicLabel.textContent = "Tap to play";
       }
-    }, 200);
-
-    // Function to show love message smoothly
-    function showLoveMessage() {
-      const msgBox = document.getElementById('love-message');
-      msgBox.style.display = 'block';
-      setTimeout(() => {
-        msgBox.style.transition = 'opacity 2s ease';
-        msgBox.style.opacity = 1;
-      }, 100);
     }
+
+    musicButton.addEventListener("click", toggleMusic);
+
+    document.getElementById("open-note").addEventListener("click", () => {
+      document.getElementById("birthday-note").scrollIntoView({ behavior: "smooth" });
+    });
+
+    const noteCard = document.getElementById("note-card");
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        noteCard.classList.add("visible");
+        observer.disconnect();
+      }
+    }, { threshold: 0.35 });
+
+    observer.observe(noteCard);
   </script>
 </body>
 </html>
